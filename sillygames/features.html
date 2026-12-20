@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>What Silly Games does</title>
 <link rel="icon" type="image/png" href="assets/icons/sillygames.png">
-<meta name="description" content="28 mini games for 1 to 4 players on one phone: Ludo, Carrom, Chess and more. For Android.">
+<meta name="description" content="25+ mini games for 1 to 4 players on one phone: Ludo, Carrom, Chess and more. For Android.">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,16 +75,12 @@
   }
   .subtitle { font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: var(--ink-soft); max-width: 36em; margin: 0 0 36px; }
 
-  /* ---- Call to action (Google Play: coming soon until PLAY_URL is set in the script below) ---- */
+  /* ---- Call to action (official Google Play badge, same treatment as the landing page) ---- */
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-  .btn {
-    font: 600 1rem/1.25 "Inter", sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 26px; border-radius: 999px; background: var(--ink); color: #fff; border: 2px solid var(--ink);
-    transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
-  }
-  a.btn:not([aria-disabled="true"]):hover, a.btn:not([aria-disabled="true"]):focus-visible { background: var(--accent); border-color: var(--accent); transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 22px rgba(27, 27, 31, .22); }
-  a.btn:not([aria-disabled="true"]):active { transform: translateY(0) scale(.99); }
-  .btn[aria-disabled="true"] { background: transparent; color: var(--ink); border-style: dashed; cursor: default; }
+  .badge { display: inline-block; line-height: 0; border-radius: 8px; transition: transform .18s var(--ease), box-shadow .18s var(--ease); }
+  .badge img { display: block; height: 52px; width: auto; }
+  .badge.play img { height: 66px; margin: -7px -9px; }
+  .badge:hover, .badge:focus-visible { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 22px rgba(27, 27, 31, .25); }
   .cta-note { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
 
   /* ---- Stages: large rounded tinted panels ---- */
@@ -209,7 +205,17 @@
   .shot { aspect-ratio: 9 / 16; border-radius: 24px; max-width: 340px; }
   .shot img { border: 0; border-radius: 24px; }
   .row-text li { font-size: 1rem; }
-  .cta-note a { text-decoration: none; border-bottom: 2px solid var(--ink); }
+  .cta-note a, .row-text p a { text-decoration: none; border-bottom: 2px solid var(--ink); }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+  .jump a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 999px; }
+  .jump a:hover { background: var(--ink); color: #fff; }
+  .group-title { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.03em; margin: 56px 0 22px; scroll-margin-top: 20px; }
+  .card { margin: 0 auto; max-width: 340px; border-radius: 24px; padding: 24px 12px 22px; text-align: center; box-shadow: var(--shadow); background: var(--bg); color: var(--c1); }
+  .card b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.75rem; line-height: 1.05; letter-spacing: -.02em; }
+  .card b + b { color: var(--c2); }
+  .card small { display: block; margin: 8px 0 16px; font-size: .85rem; font-weight: 600; color: var(--c3); }
+  .phone { width: 72%; margin: 0 auto; border: 6px solid #17121a; border-radius: 28px; overflow: hidden; background: #17121a; line-height: 0; }
+  .phone video { width: 100%; height: auto; aspect-ratio: 480 / 956; object-fit: cover; border-radius: 22px; }
 </style>
 </head>
 <body>
@@ -223,7 +229,7 @@
   <header class="hero">
     <img class="app-icon" src="assets/icons/sillygames.png" alt="Silly Games app icon" width="128" height="128">
     <div class="eyebrow"><span class="stamp"></span>Android game collection</div>
-    <h1>28 games. <span class="hl">One phone.</span></h1>
+    <h1>25+ games. <span class="hl">One phone.</span></h1>
     <p class="subtitle">Ludo, Carrom, Chess and more for 1 to 4 players. Pass the phone around, sit across from a friend, or play on your own against the computer.</p>
     <div class="cta">
       <!-- The only place to change when the app is live: set PLAY_URL in the script at the bottom. -->
@@ -261,45 +267,116 @@
   <div class="row" id="games">
     <div class="row-text">
       <div class="row-bar"></div>
-      <h2>28 games, <span class="hl">one app</span></h2>
-      <p>Pick how many are playing and the list shows what fits.</p>
+      <h2>25+ games, <span class="hl">one app</span></h2>
+      <p>Pick how many are playing and the list shows what fits. <a href="#every-game">See every game</a>.</p>
       <ul>
-        <li><strong>Board and table:</strong> Ludo, Snakes and Ladders, Carrom, Chess, Checkers, Dominoes, Eight Ball, Four in a Row, Tic-Tac-Toe, Dots and Boxes, Sea Battle</li>
-        <li><strong>Quick duels:</strong> Air Hockey, Ping Pong, Penalty Kicks, Gully Cricket, Sumo, Tug of War, Quick Draw, Snake Duel</li>
-        <li><strong>On your own:</strong> Sudoku, Solitaire, Block Puzzle, Mine Hunt, Memory Match, Mole Mayhem, Inkfall, Ricochet Relics</li>
-        <li><strong>Party:</strong> Imposter, for 3 to 8 people passing the phone</li>
+        <li><strong>Board and table</strong> classics</li>
+        <li><strong>Quick duels</strong> for two or more</li>
+        <li><strong>Puzzles and solo</strong> games</li>
+        <li><strong>Party</strong> games for a whole group</li>
       </ul>
     </div>
     <div class="row-media">
       <div class="shot"><img src="assets/03-28-games.jpg" alt="The home screen with player counts, Daily Challenge, Game Night and the list of games" width="720" height="1280" loading="lazy" decoding="async"></div>
     </div>
   </div>
-  <div class="row" id="classics">
+
+  <nav class="jump" id="every-game" aria-label="Games">
+    <a href="#board">Board and table</a>
+    <a href="#duels">Quick duels</a>
+    <a href="#solo">On your own</a>
+    <a href="#party">Party</a>
+  </nav>
+
+  <h2 class="group-title" id="board">Board and table</h2>
+  <div class="row" id="ludo">
     <div class="row-text">
       <div class="row-bar"></div>
-      <h2>The board games <span class="hl">you grew up with</span></h2>
-      <p>Pass the dice around for Ludo, or settle it over chess.</p>
+      <h2>Ludo, <span class="hl">send them home</span></h2>
+      <p>Race your tokens round the board and knock rivals back to their yard.</p>
       <ul>
-        <li>Ludo for 2 to 4, with computer players to fill empty seats</li>
-        <li>Choose the difficulty when you play the computer</li>
+        <li>2 to 4 players, with computers to fill empty seats</li>
+        <li>Quick games with 2 tokens, classic with 4</li>
       </ul>
     </div>
     <div class="row-media">
-      <div class="shot"><img src="assets/02-ludo.jpg" alt="A four player game of Ludo" width="720" height="1280" loading="lazy" decoding="async"></div>
+      <div class="card" style="--bg:#ff7a2f;--c1:#fff6ea;--c2:#3b1836;--c3:#fff6ea"><b>Ludo night</b><b>for 4 friends</b><small>Pass the dice around</small>
+        <div class="phone"><video class="clip" src="assets/clips/ludo.mp4" poster="assets/clips/ludo.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Ludo highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="snakes-and-ladders">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Snakes and <span class="hl">Ladders</span></h2>
+      <p>Land on a ladder to climb it, land on a snake's head and down you go.</p>
+      <ul>
+        <li>Easy, Medium or Hard boards, the same for everyone</li>
+        <li>Optional mystery squares and a quick 49-square board</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd23f;--c1:#3b1836;--c2:#b23a00;--c3:#3b1836"><b>Climb up.</b><b>Slide down.</b><small>Roll and hope</small>
+        <div class="phone"><video class="clip" src="assets/clips/snakes-and-ladders.mp4" poster="assets/clips/snakes-and-ladders.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Snakes and Ladders highlight"></video></div></div>
     </div>
   </div>
   <div class="row" id="carrom">
     <div class="row-text">
       <div class="row-bar"></div>
-      <h2>Flick, aim <span class="hl">and pocket it</span></h2>
-      <p>Carrom and Eight Ball, with an aim guide you can shorten or switch off.</p>
+      <h2>Carrom, <span class="hl">flick and pocket</span></h2>
+      <p>Drag back, let go and send your coins into the corners.</p>
       <ul>
-        <li>Play a friend or a computer opponent</li>
-        <li>Pull back and let go to shoot</li>
+        <li>Win the queen by covering her</li>
+        <li>Aim guide you can shorten or switch off</li>
       </ul>
     </div>
     <div class="row-media">
-      <div class="shot"><img src="assets/04-carrom.jpg" alt="A carrom board part way through a game" width="720" height="1280" loading="lazy" decoding="async"></div>
+      <div class="card" style="--bg:#1f5fc4;--c1:#fff6ea;--c2:#ffd23f;--c3:#e6efff"><b>Flick it.</b><b>Pocket it.</b><small>With a friend or a bot</small>
+        <div class="phone"><video class="clip" src="assets/clips/carrom.mp4" poster="assets/clips/carrom.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Carrom highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="chess">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Chess, <span class="hl">the proper rules</span></h2>
+      <p>Castling, en passant and promotion, against a friend or the computer.</p>
+      <ul>
+        <li>Tap a piece to see where it can go</li>
+        <li>Undo your last move against the computer</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#3b1836;--c1:#fff6ea;--c2:#ff8a3d;--c3:#f3dff0"><b>Think.</b><b>Then strike.</b><small>The full game</small>
+        <div class="phone"><video class="clip" src="assets/clips/chess.mp4" poster="assets/clips/chess.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Chess highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="checkers">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Checkers with <span class="hl">chain jumps</span></h2>
+      <p>If you can jump, you must, and one piece can take several in a row.</p>
+      <ul>
+        <li>Reach the far side to be crowned</li>
+        <li>Play a friend or the computer</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#c92a2a;--c1:#fff6ea;--c2:#ffd23f;--c3:#ffe3e3"><b>Jump.</b><b>And jump again.</b><small>Crown your kings</small>
+        <div class="phone"><video class="clip" src="assets/clips/checkers.mp4" poster="assets/clips/checkers.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Checkers highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="dominoes">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Dominoes, <span class="hl">block or draw</span></h2>
+      <p>Match the open ends and empty your hand before anyone else.</p>
+      <ul>
+        <li>2 to 4 players</li>
+        <li>Your tiles stay hidden when you share the phone</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#0f4d36;--c1:#fff6ea;--c2:#ffd23f;--c3:#dcefe5"><b>Match it.</b><b>Go out first.</b><small>Block or draw</small>
+        <div class="phone"><video class="clip" src="assets/clips/dominoes.mp4" poster="assets/clips/dominoes.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Dominoes highlight"></video></div></div>
     </div>
   </div>
   <div class="row" id="eight-ball">
@@ -313,23 +390,330 @@
       </ul>
     </div>
     <div class="row-media">
-      <div class="shot"><img src="assets/05-eight-ball.jpg" alt="An Eight Ball table with the aim guide showing" width="720" height="1280" loading="lazy" decoding="async"></div>
+      <div class="card" style="--bg:#0f4d36;--c1:#fff6ea;--c2:#ffd23f;--c3:#dcefe5"><b>Line it up.</b><b>Sink it.</b><small>Head to head</small>
+        <div class="phone"><video class="clip" src="assets/clips/eight-ball.mp4" poster="assets/clips/eight-ball.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Eight Ball highlight"></video></div></div>
     </div>
   </div>
-  <div class="row" id="duels">
+  <div class="row" id="four-in-a-row">
     <div class="row-text">
       <div class="row-bar"></div>
-      <h2>Quick duels for <span class="hl">who goes first</span></h2>
-      <p>Short games that settle an argument in a minute or two.</p>
+      <h2>Four in a <span class="hl">Row</span></h2>
+      <p>Drop discs and line up four across, down or diagonally.</p>
       <ul>
-        <li>Penalty shootouts, one shoots and one keeps</li>
-        <li>Air Hockey, Ping Pong, Sumo, Tug of War and more</li>
+        <li>First to two wins takes the cup</li>
+        <li>One undo per game against the computer</li>
       </ul>
     </div>
     <div class="row-media">
-      <div class="shot"><img src="assets/06-penalty-kicks.jpg" alt="A penalty shootout with a goal being scored" width="720" height="1280" loading="lazy" decoding="async"></div>
+      <div class="card" style="--bg:#1f5fc4;--c1:#fff6ea;--c2:#ffd23f;--c3:#e6efff"><b>Drop it.</b><b>Line up four.</b><small>Best of the cup</small>
+        <div class="phone"><video class="clip" src="assets/clips/four-in-a-row.mp4" poster="assets/clips/four-in-a-row.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Four in a Row highlight"></video></div></div>
     </div>
   </div>
+  <div class="row" id="tic-tac-toe">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Tic-Tac-Toe, <span class="hl">one more round</span></h2>
+      <p>The quickest way to settle anything.</p>
+      <ul>
+        <li>Play a friend or the computer</li>
+        <li>The starter swaps every round</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd9b8;--c1:#c94f00;--c2:#3b1836;--c3:#3b1836"><b>Three</b><b>in a row.</b><small>Quick as ever</small>
+        <div class="phone"><video class="clip" src="assets/clips/tic-tac-toe.mp4" poster="assets/clips/tic-tac-toe.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Tic-Tac-Toe highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="dots-and-boxes">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Dots and <span class="hl">Boxes</span></h2>
+      <p>Draw a line, close a box, and keep going while you can.</p>
+      <ul>
+        <li>2 to 4 players</li>
+        <li>Three board sizes</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd23f;--c1:#3b1836;--c2:#b23a00;--c3:#3b1836"><b>Close one.</b><b>Go again.</b><small>Claim the board</small>
+        <div class="phone"><video class="clip" src="assets/clips/dots-and-boxes.mp4" poster="assets/clips/dots-and-boxes.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Dots and Boxes highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="sea-battle">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Sea Battle, <span class="hl">find their fleet</span></h2>
+      <p>Pick a square, fire, and hunt down every hidden ship.</p>
+      <ul>
+        <li>Against the computer, or pass the phone</li>
+        <li>A small sea for quick games, a big one for long ones</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#141216;--c1:#fff6ea;--c2:#ff8a3d;--c3:#d8d2de"><b>Aim.</b><b>Fire!</b><small>Hidden fleets</small>
+        <div class="phone"><video class="clip" src="assets/clips/sea-battle.mp4" poster="assets/clips/sea-battle.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Sea Battle highlight"></video></div></div>
+    </div>
+  </div>
+  <h2 class="group-title" id="duels">Quick duels</h2>
+  <div class="row" id="air-hockey">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Air Hockey, <span class="hl">face to face</span></h2>
+      <p>Each of you takes one end of the phone and guards a goal.</p>
+      <ul>
+        <li>Three goals in a row charge your paddle</li>
+        <li>First to 7, best of the cup</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#3b1836;--c1:#fff6ea;--c2:#ff8a3d;--c3:#f3dff0"><b>2 players.</b><b>1 phone.</b><small>Sit face to face</small>
+        <div class="phone"><video class="clip" src="assets/clips/air-hockey.mp4" poster="assets/clips/air-hockey.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Air Hockey highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="ping-pong">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Ping Pong <span class="hl">with spin</span></h2>
+      <p>Swipe to hit, drag back for backspin, flick up to serve.</p>
+      <ul>
+        <li>A career of 12 opponents</li>
+        <li>Smash, big bat and slow-motion skills against the computer</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#1f5fc4;--c1:#fff6ea;--c2:#ffd23f;--c3:#e6efff"><b>Swipe.</b><b>Smash!</b><small>Rallies at your fingertips</small>
+        <div class="phone"><video class="clip" src="assets/clips/ping-pong.mp4" poster="assets/clips/ping-pong.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Ping Pong highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="penalty-kicks">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Penalty <span class="hl">shootouts</span></h2>
+      <p>One shoots, one keeps. Curl it past the keeper or read the dive.</p>
+      <ul>
+        <li>Best of 5, then sudden death</li>
+        <li>Play a friend or the computer</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#c92a2a;--c1:#fff6ea;--c2:#ffd23f;--c3:#ffe3e3"><b>Shoot.</b><b>Or save.</b><small>Shootouts for two</small>
+        <div class="phone"><video class="clip" src="assets/clips/penalty-kicks.mp4" poster="assets/clips/penalty-kicks.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Penalty Kicks highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="gully-cricket">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Gully Cricket, <span class="hl">hit a six</span></h2>
+      <p>Time your tap, swipe up for the big one, and mind the neighbours.</p>
+      <ul>
+        <li>Career, endless and short-over matches</li>
+        <li>Bat against bowl with a friend</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#141216;--c1:#fff6ea;--c2:#ff8a3d;--c3:#d8d2de"><b>Cricket under</b><b>the lights</b><small>Watch the window</small>
+        <div class="phone"><video class="clip" src="assets/clips/gully-cricket.mp4" poster="assets/clips/gully-cricket.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Gully Cricket highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="sumo">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Sumo, <span class="hl">shove them out</span></h2>
+      <p>Steer your disc, dash, and push everyone else off a shrinking ring.</p>
+      <ul>
+        <li>2 to 4 players</li>
+        <li>Pick-ups make you heavy or fast</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ff7a2f;--c1:#fff6ea;--c2:#3b1836;--c3:#fff6ea"><b>Push.</b><b>Stay in.</b><small>Last one standing</small>
+        <div class="phone"><video class="clip" src="assets/clips/sumo.mp4" poster="assets/clips/sumo.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Sumo highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="tug-of-war">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Tug of War <span class="hl">with timing</span></h2>
+      <p>Tap as the ring lands and drag the flag over your line.</p>
+      <ul>
+        <li>2 players, or two teams of two</li>
+        <li>Sudden death when time runs out</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd23f;--c1:#3b1836;--c2:#b23a00;--c3:#3b1836"><b>Tap on</b><b>the beat.</b><small>Rhythm beats mashing</small>
+        <div class="phone"><video class="clip" src="assets/clips/tug-of-war.mp4" poster="assets/clips/tug-of-war.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Tug of War highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="quick-draw">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Quick Draw, <span class="hl">fastest finger</span></h2>
+      <p>A new quick challenge each round, everyone at once.</p>
+      <ul>
+        <li>2 to 4 players, each in their own corner</li>
+        <li>First to 5 points wins</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd9b8;--c1:#c94f00;--c2:#3b1836;--c3:#3b1836"><b>Wait for it...</b><b>DRAW!</b><small>Fastest finger wins</small>
+        <div class="phone"><video class="clip" src="assets/clips/quick-draw.mp4" poster="assets/clips/quick-draw.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Quick Draw highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="snake-duel">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Snake Duel, <span class="hl">last one alive</span></h2>
+      <p>Gobble frogs and bugs, grab a power-up and box the others in.</p>
+      <ul>
+        <li>Shield, shrink and boost pick-ups</li>
+        <li>An endless mode to play on your own</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#0f4d36;--c1:#fff6ea;--c2:#ffd23f;--c3:#dcefe5"><b>Eat. Grow.</b><b>Survive.</b><small>Frogs and power-ups</small>
+        <div class="phone"><video class="clip" src="assets/clips/snake-duel.mp4" poster="assets/clips/snake-duel.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Snake Duel highlight"></video></div></div>
+    </div>
+  </div>
+  <h2 class="group-title" id="solo">On your own</h2>
+  <div class="row" id="sudoku">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Sudoku, <span class="hl">your pace</span></h2>
+      <p>Notes, hints and an optional mistake check.</p>
+      <ul>
+        <li>Easy, Medium and Hard</li>
+        <li>A daily puzzle</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd9b8;--c1:#c94f00;--c2:#3b1836;--c3:#3b1836"><b>Nine by nine.</b><b>Solved.</b><small>Three levels</small>
+        <div class="phone"><video class="clip" src="assets/clips/sudoku.mp4" poster="assets/clips/sudoku.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Sudoku highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="solitaire">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Solitaire, <span class="hl">classic cards</span></h2>
+      <p>Tap a card and it goes to the best place for it.</p>
+      <ul>
+        <li>Unlimited undo and hints</li>
+        <li>Easy deals can always be won</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#0f4d36;--c1:#fff6ea;--c2:#ffd23f;--c3:#dcefe5"><b>Deal.</b><b>Clear it.</b><small>Classic patience</small>
+        <div class="phone"><video class="clip" src="assets/clips/solitaire.mp4" poster="assets/clips/solitaire.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Solitaire highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="block-puzzle">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Block Puzzle, <span class="hl">clear the lines</span></h2>
+      <p>Drag shapes in, fill rows and columns, and build a streak.</p>
+      <ul>
+        <li>No timer and no rotating</li>
+        <li>A daily board</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#1f5fc4;--c1:#fff6ea;--c2:#ffd23f;--c3:#e6efff"><b>Fit it.</b><b>Clear it.</b><small>No timer</small>
+        <div class="phone"><video class="clip" src="assets/clips/block-puzzle.mp4" poster="assets/clips/block-puzzle.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Block Puzzle highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="mine-hunt">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Mine Hunt, <span class="hl">read the numbers</span></h2>
+      <p>Open every safe square and flag the mines.</p>
+      <ul>
+        <li>Three board sizes</li>
+        <li>A daily minefield</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#141216;--c1:#fff6ea;--c2:#ff8a3d;--c3:#d8d2de"><b>Dig</b><b>carefully.</b><small>First tap is safe</small>
+        <div class="phone"><video class="clip" src="assets/clips/mine-hunt.mp4" poster="assets/clips/mine-hunt.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Mine Hunt highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="memory-match">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Memory <span class="hl">Match</span></h2>
+      <p>Flip two cards and remember where everything is.</p>
+      <ul>
+        <li>1 to 4 players</li>
+        <li>Picture sets to choose from</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ff7a2f;--c1:#fff6ea;--c2:#3b1836;--c3:#fff6ea"><b>Find</b><b>the pair.</b><small>Alone or with friends</small>
+        <div class="phone"><video class="clip" src="assets/clips/memory-match.mp4" poster="assets/clips/memory-match.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Memory Match highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="mole-mayhem">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Mole <span class="hl">Mayhem</span></h2>
+      <p>Bonk the moles, chase the golden one and leave the bunnies alone.</p>
+      <ul>
+        <li>Up to 4 players, each in their own zone</li>
+        <li>Streaks and power-up bubbles</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#ffd23f;--c1:#3b1836;--c2:#b23a00;--c3:#3b1836"><b>Bonk!</b><b>Not the bunny.</b><small>50 seconds</small>
+        <div class="phone"><video class="clip" src="assets/clips/mole-mayhem.mp4" poster="assets/clips/mole-mayhem.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Mole Mayhem highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="inkfall">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Inkfall, <span class="hl">draw the way</span></h2>
+      <p>Draw short ramps in ink to steer each ball into its matching cup.</p>
+      <ul>
+        <li>New stages bring pegs and faster balls</li>
+        <li>Two fingers steer two balls</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#3b1836;--c1:#fff6ea;--c2:#ff8a3d;--c3:#f3dff0"><b>Draw.</b><b>Guide it in.</b><small>Our own game</small>
+        <div class="phone"><video class="clip" src="assets/clips/inkfall.mp4" poster="assets/clips/inkfall.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Inkfall highlight"></video></div></div>
+    </div>
+  </div>
+  <div class="row" id="ricochet-relics">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Ricochet <span class="hl">Relics</span></h2>
+      <p>Break the bricks, then pick a power that stacks with the last one.</p>
+      <ul>
+        <li>Guardians every fifth level</li>
+        <li>Treasure unlocks new powers</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#c92a2a;--c1:#fff6ea;--c2:#ffd23f;--c3:#ffe3e3"><b>Break.</b><b>Power up.</b><small>Pick a relic</small>
+        <div class="phone"><video class="clip" src="assets/clips/ricochet-relics.mp4" poster="assets/clips/ricochet-relics.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Ricochet Relics highlight"></video></div></div>
+    </div>
+  </div>
+  <h2 class="group-title" id="party">Party</h2>
+  <div class="row" id="imposter">
+    <div class="row-text">
+      <div class="row-bar"></div>
+      <h2>Imposter, <span class="hl">spot the bluffer</span></h2>
+      <p>Everyone gets the secret word except one. Give clues, then vote.</p>
+      <ul>
+        <li>One phone, passed around</li>
+        <li>A caught imposter gets one guess to steal the win</li>
+      </ul>
+    </div>
+    <div class="row-media">
+      <div class="card" style="--bg:#141216;--c1:#fff6ea;--c2:#ff8a3d;--c3:#d8d2de"><b>Who's</b><b>bluffing?</b><small>3 to 8 players</small>
+        <div class="phone"><video class="clip" src="assets/clips/imposter.mp4" poster="assets/clips/imposter.jpg" width="480" height="956" muted loop playsinline preload="none" aria-label="Imposter highlight"></video></div></div>
+    </div>
+  </div>
+
+  <h2 class="group-title" id="more-in-the-app">More in the app</h2>
   <div class="row" id="daily">
     <div class="row-text">
       <div class="row-bar"></div>
@@ -366,12 +750,12 @@
       <p>2 to 4 people, one phone. A few quick games, one winner.</p>
     </div>
     <div class="highlight-card">
-      <h3>Imposter</h3>
-      <p>Everyone gets a secret word except one. Give clues, vote, and catch the bluffer.</p>
-    </div>
-    <div class="highlight-card">
       <h3>Favourites</h3>
       <p>Heart the games you play most and keep them one tap away.</p>
+    </div>
+    <div class="highlight-card">
+      <h3>Scores</h3>
+      <p>Your best results are kept on your phone, level by level.</p>
     </div>
   </section>
 
@@ -404,20 +788,6 @@
 </div>
 
 <script>
-// ---- The one place to change when the app is published ------------------------------------
-// Paste the Google Play listing URL between the quotes (https://play.google.com/store/apps/details?id=com.craftyapps.sillygames).
-// While it is empty, the buttons stay a disabled "coming soon" badge.
-var PLAY_URL = "";
-// ---------------------------------------------------------------------------------------------
-(function () {
-  if (!PLAY_URL) return;
-  document.querySelectorAll(".js-play").forEach(function (a) {
-    a.href = PLAY_URL;
-    a.removeAttribute("aria-disabled");
-    a.textContent = "Get it on Google Play";
-  });
-})();
-
 // Rows fade/slide into place as they cross into view. Purely decorative: with reduced motion
 // (handled in CSS), no IntersectionObserver or no JavaScript, every row simply stays visible.
 (function () {
@@ -432,6 +802,26 @@ var PLAY_URL = "";
     });
   }, { threshold: 0.1 });
   rows.forEach(function (r) { observer.observe(r); });
+})();
+</script>
+
+<script>
+// Clips play only while on screen. With reduced motion they wait for the visitor to press play.
+(function () {
+  var clips = document.querySelectorAll("video.clip");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) {
+    clips.forEach(function (v) { v.controls = true; });
+    return;
+  }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { v.muted = true; v.play().catch(function () { v.controls = true; }); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.4 });
+  clips.forEach(function (v) { seen.observe(v); });
 })();
 </script>
 
