@@ -75,16 +75,12 @@
   }
   .subtitle { font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: var(--ink-soft); max-width: 36em; margin: 0 0 36px; }
 
-  /* ---- Call to action (Google Play: coming soon until PLAY_URL is set in the script below) ---- */
+  /* ---- Call to action (official Google Play badge, same treatment as the landing page) ---- */
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-  .btn {
-    font: 600 1rem/1.25 "Inter", sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 26px; border-radius: 999px; background: var(--ink); color: #fff; border: 2px solid var(--ink);
-    transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
-  }
-  a.btn:not([aria-disabled="true"]):hover, a.btn:not([aria-disabled="true"]):focus-visible { background: var(--accent); border-color: var(--accent); transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 22px rgba(27, 27, 31, .22); }
-  a.btn:not([aria-disabled="true"]):active { transform: translateY(0) scale(.99); }
-  .btn[aria-disabled="true"] { background: transparent; color: var(--ink); border-style: dashed; cursor: default; }
+  .badge { display: inline-block; line-height: 0; border-radius: 8px; transition: transform .18s var(--ease), box-shadow .18s var(--ease); }
+  .badge img { display: block; height: 52px; width: auto; }
+  .badge.play img { height: 66px; margin: -7px -9px; }
+  .badge:hover, .badge:focus-visible { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 22px rgba(27, 27, 31, .25); }
   .cta-note { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
 
   /* ---- Stages: large rounded tinted panels ---- */
@@ -220,9 +216,8 @@
     <h1>Measure anything on <span class="hl">your screen.</span></h1>
     <p class="subtitle">A ruler for your phone's display. Use the full-screen rulers, or float a ruler over any other app. No ads, no internet access, nothing collected.</p>
     <div class="cta">
-      <!-- The only place to change when the app is live: set PLAY_URL in the script at the bottom. -->
-      <a class="btn js-play" href="#" aria-disabled="true">Get it on Google Play &mdash; coming soon</a>
-      <p class="cta-note js-play-note">Android 8.0 and newer</p>
+      <a class="badge play" href="https://play.google.com/store/apps/details?id=com.manideep.measurelines" target="_blank" rel="noopener noreferrer" aria-label="Get Measure Lines on Google Play"><img src="assets/badges/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
+      <p class="cta-note">Android 8.0 and newer</p>
     </div>
   </header>
 
@@ -403,20 +398,6 @@
 </div>
 
 <script>
-// ---- The one place to change when the app is published ------------------------------------
-// Paste the Google Play listing URL between the quotes (https://play.google.com/store/apps/details?id=com.manideep.measurelines).
-// While it is empty, the buttons stay a disabled "coming soon" badge.
-var PLAY_URL = "";
-// ---------------------------------------------------------------------------------------------
-(function () {
-  if (!PLAY_URL) return;
-  document.querySelectorAll(".js-play").forEach(function (a) {
-    a.href = PLAY_URL;
-    a.removeAttribute("aria-disabled");
-    a.textContent = "Get it on Google Play";
-  });
-})();
-
 // Rows fade/slide into place as they cross into view. Purely decorative: with reduced motion
 // (handled in CSS), no IntersectionObserver or no JavaScript, every row simply stays visible.
 (function () {
